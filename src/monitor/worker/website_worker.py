@@ -44,7 +44,7 @@ class WebsiteWorker(Worker):
         async with aiohttp.ClientSession() as session:
             try:
                 # timeout for cases when site doesn't respond for too long
-                async with session.get(self._url, timeout=self._period) as response:
+                async with session.get(self._url, timeout=aiohttp.ClientTimeout(total=self._period)) as response:
                     status_code = response.status
                     text = await response.text()
                     return status_code, text
