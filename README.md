@@ -20,13 +20,15 @@ The solution should **NOT** include using any of the following:
 
 ## Installation
 
+The project is managed with [uv](https://docs.astral.sh/uv/).
+
 1. Clone the repo
-2. Create a virtual environment of a choice, e.g. with `venv`:  
-   `python3.11 -m venv .venv`
-3. Activate the virtual environment, e.g. for `venv` and linux:
-   `source .venv/bin/activate`
-4. Install the package:
-   `pip install .`
+2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it yet
+3. Install the package and create the virtual environment:
+
+   `uv sync`
+
+   Add `--extra dev` if you also want the test/lint/type-check tooling: `uv sync --extra dev`
 
 ## Local launch
 
@@ -39,13 +41,13 @@ docker compose --env-file .test.env up
 Then to use it:
 
 ```bash
-monitor --settings example_settings.yaml --envfile .test.env --verbose
+uv run monitor --settings example_settings.yaml --envfile .test.env --verbose
 ```
 
 Thanks to `argparse`, there is a help as well:
 
 ```
-monitor --help                                                        
+uv run monitor --help
 usage: monitor [-h] --settings SETTINGS [--verbose] [--envfile ENVFILE]
 
 Util to monitor and log state of websites
