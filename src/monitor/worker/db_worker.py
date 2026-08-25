@@ -67,7 +67,6 @@ class DbWorker(Worker):
         for entry in entries:
             # Can't do much about postgres syntax, so convert None/True/False to NULL/TRUE/FALSE
             regexp_match = 'NULL' if entry.regexp_match is None else str(entry.regexp_match).upper()
-            # pylint: disable = invalid-string-quote
             rows.append(
                 f"('{entry.url}', '{entry.timestamp}',{entry.status_code},{entry.response_time},{regexp_match})"
             )

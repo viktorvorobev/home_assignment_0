@@ -2,7 +2,7 @@ type-check:
 	mypy src/monitor
 
 lint:
-	pylint src --load-plugins pylint_quotes
+	pylint src
 
 style-check:
 	flake8 src
