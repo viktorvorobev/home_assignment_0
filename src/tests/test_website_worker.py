@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from monitor.serializers import WebsiteSetting, MonitoringResult
+from monitor.serializers import MonitoringResult, WebsiteSetting
 from monitor.worker import WebsiteWorker
 
 
@@ -26,19 +26,18 @@ server_call_counter = CallCounter()
 
 
 class MockServerRequestHandler(BaseHTTPRequestHandler):
-
     def do_GET(self):  # pylint: disable = invalid-name
-        if self.path == '/ok':
+        if self.path == "/ok":
             self.send_response(200)
             self.end_headers()
-        elif self.path == '/regexp':
+        elif self.path == "/regexp":
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(b'Dummy data')
-        elif self.path == '/not_found':
+            self.wfile.write(b"Dummy data")
+        elif self.path == "/not_found":
             self.send_response(404)
             self.end_headers()
-        elif self.path == '/server_error':
+        elif self.path == "/server_error":
             self.send_response(500)
             self.end_headers()
         server_call_counter.increase()
@@ -46,7 +45,7 @@ class MockServerRequestHandler(BaseHTTPRequestHandler):
 
 def get_free_port():
     server_socket = socket.socket(socket.AF_INET, type=socket.SOCK_STREAM)
-    server_socket.bind(('localhost', 0))
+    server_socket.bind(("localhost", 0))
     _, port = server_socket.getsockname()
     server_socket.close()
     return port
@@ -60,7 +59,9 @@ class TestMockServer:
     def setup_class(cls):
         # Configure mock server
         mock_server_port = get_free_port()
-        mock_server = HTTPServer(('localhost', mock_server_port), MockServerRequestHandler)
+        mock_server = HTTPServer(
+            ("localhost", mock_server_port), MockServerRequestHandler
+        )
         cls.mock_server = mock_server
         cls.mock_server_port = mock_server_port
 
@@ -72,9 +73,9 @@ class TestMockServer:
 
     @pytest.mark.asyncio
     async def test_worker_creates(self):
-        url = f'http://localhost:{self.mock_server_port}/ok'
+        url = f"http://localhost:{self.mock_server_port}/ok"
         period = 5.0
-        name = 'TestWorker'
+        name = "TestWorker"
 
         settings = WebsiteSetting(url=url, period=period)
         queue = asyncio.Queue()
@@ -88,8 +89,7 @@ class TestMockServer:
     @pytest.mark.asyncio
     async def test_worker_runs(self):
         settings = WebsiteSetting(
-            url=f'http://localhost:{self.mock_server_port}/ok',
-            period=5.0
+            url=f"http://localhost:{self.mock_server_port}/ok", period=5.0
         )
         queue = asyncio.Queue()
         worker = WebsiteWorker(settings=settings, queue=queue)
@@ -120,15 +120,18 @@ class TestMockServer:
         await queue.join()
 
     @pytest.mark.asyncio
-    @pytest.mark.parametrize('regexp,regexp_found', (
-            pytest.param('Dummy data', True, id='regexp_found'),
-            pytest.param('Data dummy', False, id='regexp_not_found'),
-    ))
+    @pytest.mark.parametrize(
+        "regexp,regexp_found",
+        (
+            pytest.param("Dummy data", True, id="regexp_found"),
+            pytest.param("Data dummy", False, id="regexp_not_found"),
+        ),
+    )
     async def test_worker_parses_regexp_found(self, regexp: str, regexp_found: bool):
         settings = WebsiteSetting(
-            url=f'http://localhost:{self.mock_server_port}/regexp',
+            url=f"http://localhost:{self.mock_server_port}/regexp",
             period=5.0,
-            regexp=regexp
+            regexp=regexp,
         )
         period = 0.1
         queue = asyncio.Queue()
@@ -160,8 +163,7 @@ class TestMockServer:
     @pytest.mark.asyncio
     async def test_worker_not_found(self):
         settings = WebsiteSetting(
-            url=f'http://localhost:{self.mock_server_port}/not_found',
-            period=5.0
+            url=f"http://localhost:{self.mock_server_port}/not_found", period=5.0
         )
         queue = asyncio.Queue()
         worker = WebsiteWorker(settings=settings, queue=queue)
@@ -194,8 +196,7 @@ class TestMockServer:
     @pytest.mark.asyncio
     async def test_worker_server_error(self):
         settings = WebsiteSetting(
-            url=f'http://localhost:{self.mock_server_port}/server_error',
-            period=5.0
+            url=f"http://localhost:{self.mock_server_port}/server_error", period=5.0
         )
         queue = asyncio.Queue()
         worker = WebsiteWorker(settings=settings, queue=queue)
@@ -228,8 +229,7 @@ class TestMockServer:
     @pytest.mark.asyncio
     async def test_worker_server_queue_overflow(self):
         settings = WebsiteSetting(
-            url=f'http://localhost:{self.mock_server_port}/ok',
-            period=5.0
+            url=f"http://localhost:{self.mock_server_port}/ok", period=5.0
         )
         queue = asyncio.Queue(maxsize=1)
         worker = WebsiteWorker(settings=settings, queue=queue)
@@ -262,8 +262,8 @@ class TestMockServer:
     @pytest.mark.asyncio
     async def test_worker_connection_error(self):
         settings = WebsiteSetting(
-            url='http://localhost:80/ok',  # we shouldn't be able to connect here
-            period=5.0
+            url="http://localhost:80/ok",  # we shouldn't be able to connect here
+            period=5.0,
         )
         queue = asyncio.Queue()
         worker = WebsiteWorker(settings=settings, queue=queue)

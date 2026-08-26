@@ -1,10 +1,15 @@
 from .monitoring_result import MonitoringResult
-from .settings import MonitorSettings, WebsiteSetting, DbConnectionSettings, DbWorkerSettings
+from .settings import (
+    DbConnectionSettings,
+    DbWorkerSettings,
+    MonitorSettings,
+    WebsiteSetting,
+)
 
 __all__ = [
-    'WebsiteSetting',
-    'MonitorSettings',
-    'MonitoringResult',
-    'DbConnectionSettings',
-    'DbWorkerSettings',
+    "DbConnectionSettings",
+    "DbWorkerSettings",
+    "MonitorSettings",
+    "MonitoringResult",
+    "WebsiteSetting",
 ]
