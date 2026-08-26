@@ -2,10 +2,10 @@ type-check:
 	mypy src/monitor
 
 lint:
-	pylint src
+	ruff check src
 
 style-check:
-	flake8 src
+	ruff format --check src
 
 test:
 	pytest src/tests --cov=monitor --cov-report=html && coverage report --fail-under=80
