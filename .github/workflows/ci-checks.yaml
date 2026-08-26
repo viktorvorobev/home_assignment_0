@@ -14,14 +14,10 @@ jobs:
         command: [lint, style-check, type-check, test]
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - name: Upgrade PIP
-        run: python -m pip install --upgrade pip
+        uses: actions/checkout@v7
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
       - name: Install dependencies
-        run: pip install -e .[dev]
+        run: uv sync
       - name: Run ${{ matrix.command }}
         run: make ${{ matrix.command }}
