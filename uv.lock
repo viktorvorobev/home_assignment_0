@@ -643,7 +643,7 @@ dependencies = [
     { name = "pyyaml" },
 ]
 
-[package.optional-dependencies]
+[package.dev-dependencies]
 dev = [
     { name = "mypy" },
     { name = "psycopg", extra = ["binary"] },
@@ -659,20 +659,23 @@ dev = [
 requires-dist = [
     { name = "aiohttp", specifier = "==3.14.3" },
     { name = "aiopg", specifier = "==1.4.0" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = "==2.3.1" },
-    { name = "psycopg", extras = ["binary"], marker = "extra == 'dev'", specifier = "==3.3.4" },
     { name = "pydantic", specifier = "==2.13.4" },
     { name = "pydantic-settings", specifier = "==2.15.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = "==9.1.1" },
-    { name = "pytest-asyncio", marker = "extra == 'dev'", specifier = "==1.4.0" },
-    { name = "pytest-cov", marker = "extra == 'dev'", specifier = "==7.1.0" },
-    { name = "pytest-postgresql", marker = "extra == 'dev'", specifier = "==8.1.0" },
     { name = "python-dotenv", specifier = "==1.2.3" },
     { name = "pyyaml", specifier = "==6.0.3" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.4" },
-    { name = "types-pyyaml", marker = "extra == 'dev'", specifier = "==6.0.12.20260815" },
 ]
-provides-extras = ["dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = "==2.3.1" },
+    { name = "psycopg", extras = ["binary"], specifier = "==3.3.4" },
+    { name = "pytest", specifier = "==9.1.1" },
+    { name = "pytest-asyncio", specifier = "==1.4.0" },
+    { name = "pytest-cov", specifier = "==7.1.0" },
+    { name = "pytest-postgresql", specifier = "==8.1.0" },
+    { name = "ruff", specifier = "==0.16.4" },
+    { name = "types-pyyaml", specifier = "==6.0.12.20260815" },
+]
 
 [[package]]
 name = "multidict"

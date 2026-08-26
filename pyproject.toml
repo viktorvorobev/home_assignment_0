@@ -21,7 +21,17 @@ requires-python = ">=3.11"
 [project.scripts]
 monitor = "monitor.main:main"
 
-[project.optional-dependencies]
+[build-system]
+requires = ["setuptools>=43.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.coverage.report]
+omit = [
+    "main.py",
+    "monitor.py",
+]
+
+[dependency-groups]
 dev = [
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
@@ -31,14 +41,4 @@ dev = [
     "pytest-postgresql==8.1.0",
     "psycopg[binary]==3.3.4",
     "ruff==0.16.4",
-]
-
-[build-system]
-requires = ["setuptools>=43.0.0", "wheel"]
-build-backend = "setuptools.build_meta"
-
-[tool.coverage.report]
-omit = [
-    "main.py",
-    "monitor.py",
 ]
