@@ -24,11 +24,9 @@ The project is managed with [uv](https://docs.astral.sh/uv/).
 
 1. Clone the repo
 2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it yet
-3. Install the package and create the virtual environment:
+3. Install the package and create the virtual environment: `uv sync`
 
-   `uv sync`
-
-   Add `--extra dev` if you also want the test/lint/type-check tooling: `uv sync --extra dev`
+   If you don't want to install the test/lint/type-check tooling: `uv sync --no-dev`
 
 ## Local launch
 
