@@ -1,11 +1,11 @@
 type-check:
-	mypy src/monitor
+	uv run mypy src/monitor
 
 lint:
-	ruff check src
+	uv run ruff check src
 
 style-check:
-	ruff format --check src
+	uv run ruff format --check src
 
 test:
-	pytest src/tests --cov=monitor --cov-report=html && coverage report --fail-under=80
+	uv run pytest src/tests --cov=monitor --cov-report=html && coverage report --fail-under=80
