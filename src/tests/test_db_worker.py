@@ -3,28 +3,21 @@ import datetime
 
 import aiopg
 import pytest
-from pytest_postgresql.janitor import DatabaseJanitor
+from testcontainers.community.postgres import PostgresContainer
 
 from monitor.serializers import DbConnectionSettings, DbWorkerSettings, MonitoringResult
 from monitor.worker.db_worker import TABLE_NAME, DbWorker
 
 
 @pytest.fixture(name="db_connection_settings", scope="session")
-def db_connection_settings_fixture(postgresql_proc):
-    with DatabaseJanitor(
-        user=postgresql_proc.user,
-        host=postgresql_proc.host,
-        port=postgresql_proc.port,
-        dbname=postgresql_proc.dbname,
-        version=postgresql_proc.version,
-        password=postgresql_proc.password,
-    ):
+def db_connection_settings_fixture():
+    with PostgresContainer() as postgres:
         yield DbConnectionSettings(
-            host=postgresql_proc.host,
-            port=str(postgresql_proc.port),
-            username=postgresql_proc.user,
-            password=postgresql_proc.password,
-            db=postgresql_proc.dbname,
+            host=postgres.get_container_host_ip(),
+            port=str(postgres.get_exposed_port(postgres.port)),
+            username=postgres.username,
+            password=postgres.password,
+            db=postgres.dbname,
             ssl=False,
         )
 
