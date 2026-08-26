@@ -1,5 +1,3 @@
-from typing import List
-
 import pydantic
 import pydantic_settings
 
@@ -7,7 +5,7 @@ import pydantic_settings
 class WebsiteSetting(pydantic.BaseModel):
     url: pydantic.AnyUrl
     period: float = pydantic.Field(ge=5, le=300)
-    regexp: str = ''
+    regexp: str = ""
 
 
 class DbWorkerSettings(pydantic.BaseModel):
@@ -16,12 +14,12 @@ class DbWorkerSettings(pydantic.BaseModel):
 
 
 class MonitorSettings(pydantic.BaseModel):
-    websites: List[WebsiteSetting]
+    websites: list[WebsiteSetting]
     db: DbWorkerSettings
 
 
 class DbConnectionSettings(pydantic_settings.BaseSettings):
-    model_config = pydantic_settings.SettingsConfigDict(env_prefix='postgresql_')
+    model_config = pydantic_settings.SettingsConfigDict(env_prefix="postgresql_")
 
     host: str
     port: str
@@ -32,7 +30,7 @@ class DbConnectionSettings(pydantic_settings.BaseSettings):
 
     @property
     def dsn(self) -> str:
-        dsn = f'postgres://{self.username}:{self.password}@{self.host}:{self.port}/{self.db}'
+        dsn = f"postgres://{self.username}:{self.password}@{self.host}:{self.port}/{self.db}"
         if self.ssl:
-            dsn += '?sslmode=require'
+            dsn += "?sslmode=require"
         return dsn

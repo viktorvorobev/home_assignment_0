@@ -1,7 +1,7 @@
-from .website_worker import WebsiteWorker
 from .db_worker import DbWorker
+from .website_worker import WebsiteWorker
 
 __all__ = [
-    'WebsiteWorker',
-    'DbWorker',
+    "DbWorker",
+    "WebsiteWorker",
 ]

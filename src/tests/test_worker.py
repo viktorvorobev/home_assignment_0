@@ -10,7 +10,7 @@ from monitor.worker.worker import Worker
 
 def test_create_worker():
     period = 2.0
-    name = 'TestWorkerName'
+    name = "TestWorkerName"
     worker = Worker(period=period, name=name)
     assert worker._period == period
     assert worker._name == name
@@ -27,7 +27,9 @@ async def test_worker_runs():
     worker_task = loop.create_task(worker.run())
 
     async def stop_test():
-        await asyncio.sleep(period * calls - 0.1)  # it may be fast enough to call more times
+        await asyncio.sleep(
+            period * calls - 0.1
+        )  # it may be fast enough to call more times
         worker_task.cancel()
 
     test_task = loop.create_task(stop_test())
